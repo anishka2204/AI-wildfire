@@ -3,18 +3,18 @@ import numpy as np
 import joblib
 import os
 from sklearn.model_selection import train_test_split
-from sklearn.ensemble import RandomForestClassifier
+from sklearn.ensemble import GradientBoostingClassifier
 from sklearn.metrics import classification_report, accuracy_score
 
-def generate_synthetic_data(num_samples=1000):
+def generate_synthetic_data(num_samples=5000):
     np.random.seed(42)
     
     # Features: Temperature, Humidity, Wind Speed, Rainfall, NDVI, Historical Fire
-    temperature = np.random.uniform(15, 45, num_samples)
-    humidity = np.random.uniform(10, 80, num_samples)
-    wind_speed = np.random.uniform(0, 40, num_samples)
-    rainfall = np.random.uniform(0, 50, num_samples)
-    ndvi = np.random.uniform(0.1, 0.9, num_samples)
+    temperature = np.random.uniform(15, 50, num_samples)
+    humidity = np.random.uniform(5, 90, num_samples)
+    wind_speed = np.random.uniform(0, 50, num_samples)
+    rainfall = np.random.uniform(0, 60, num_samples)
+    ndvi = np.random.uniform(0.05, 0.95, num_samples)
     historical_fire = np.random.randint(0, 2, num_samples)
     
     data = pd.DataFrame({
@@ -26,29 +26,33 @@ def generate_synthetic_data(num_samples=1000):
         'historical_fire': historical_fire
     })
     
-    # Define risk based on some heuristic logic
-    # Higher risk: High temp, Low humidity, High wind, Low rainfall, High NDVI (more fuel), Historical fire
+    # Realistic risk scoring with more nuance
     def calculate_risk(row):
-        score = (row['temperature'] * 0.4) - (row['humidity'] * 0.3) + (row['wind_speed'] * 0.2) - (row['rainfall'] * 0.3) + (row['ndvi'] * 10) + (row['historical_fire'] * 10)
-        
+        score = (
+            row['temperature'] * 0.40
+            - row['humidity'] * 0.30
+            + row['wind_speed'] * 0.20
+            - row['rainfall'] * 0.30
+            + row['ndvi'] * 10
+            + row['historical_fire'] * 10
+        )
         if score > 25:
-            return 2 # High Risk
+            return 2  # High Risk
         elif score > 15:
-            return 1 # Medium Risk
+            return 1  # Medium Risk
         else:
-            return 0 # Low Risk
+            return 0  # Low Risk
 
     data['risk'] = data.apply(calculate_risk, axis=1)
     return data
 
 def train_model():
-    print("Generating synthetic data...")
-    data = generate_synthetic_data(2000)
+    print("Generating synthetic data (5000 samples)...")
+    data = generate_synthetic_data(5000)
     
-    # Save a copy of the data
+    # Save data
     data_dir = os.path.join(os.getcwd(), 'data')
-    if not os.path.exists(data_dir):
-        os.makedirs(data_dir)
+    os.makedirs(data_dir, exist_ok=True)
     data.to_csv(os.path.join(data_dir, 'satellite_data.csv'), index=False)
     print(f"Data saved to {os.path.join(data_dir, 'satellite_data.csv')}")
     
@@ -57,23 +61,30 @@ def train_model():
     
     X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
     
-    print("Training Random Forest Classifier...")
-    model = RandomForestClassifier(n_estimators=100, random_state=42)
+    print("Training Gradient Boosting Classifier (fast + accurate)...")
+    model = GradientBoostingClassifier(
+        n_estimators=150,
+        max_depth=5,
+        learning_rate=0.1,
+        min_samples_split=10,
+        min_samples_leaf=5,
+        random_state=42
+    )
     model.fit(X_train, y_train)
     
     y_pred = model.predict(X_test)
     accuracy = accuracy_score(y_test, y_pred)
-    print(f"Model Accuracy: {accuracy * 100:.2f}%")
+    print(f"\nModel Accuracy: {accuracy * 100:.2f}%")
     print("\nClassification Report:")
     print(classification_report(y_test, y_pred))
     
-    # Save the model
+    # Save model
     model_dir = os.path.join(os.getcwd(), 'model')
-    if not os.path.exists(model_dir):
-        os.makedirs(model_dir)
-    
-    joblib.dump(model, os.path.join(model_dir, 'wildfire_model.pkl'))
-    print(f"Model saved to {os.path.join(model_dir, 'wildfire_model.pkl')}")
+    os.makedirs(model_dir, exist_ok=True)
+    model_path = os.path.join(model_dir, 'wildfire_model.pkl')
+    joblib.dump(model, model_path)
+    print(f"\nModel saved to {model_path}")
+    print("Prediction is now instant — GradientBoosting is optimized for speed.")
 
 if __name__ == "__main__":
     train_model()

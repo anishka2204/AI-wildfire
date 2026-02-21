@@ -3,7 +3,8 @@ import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.8.0/firebas
 import {
     getAuth,
     signInWithEmailAndPassword,
-    createUserWithEmailAndPassword
+    createUserWithEmailAndPassword,
+    sendPasswordResetEmail
 } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js';
 
 // Initialize Firebase with config from server
@@ -64,7 +65,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     headers: {
                         'Content-Type': 'application/json'
                     },
-                    body: JSON.stringify({ token: idToken })
+                    body: JSON.stringify({ token: idToken, name: user.displayName || email.split('@')[0] })
                 });
 
                 if (response.ok) {
@@ -133,7 +134,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     headers: {
                         'Content-Type': 'application/json'
                     },
-                    body: JSON.stringify({ token: idToken })
+                    body: JSON.stringify({ token: idToken, name: name })
                 });
 
                 if (response.ok) {
@@ -169,6 +170,58 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
 
                 showMessage(errorMessage, 'danger');
+            }
+        });
+    }
+
+    // Forgot Password Form Handler
+    const resetPasswordForm = document.getElementById('reset-password-form');
+    if (resetPasswordForm) {
+        resetPasswordForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const resetEmail = document.getElementById('reset-email').value.trim();
+            const resetBtn = resetPasswordForm.querySelector('button[type="submit"]');
+            const originalText = resetBtn.innerHTML;
+
+            if (!resetEmail) {
+                showMessage('❌ Please enter your email address.', 'danger');
+                return;
+            }
+
+            // Show loading state
+            resetBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Sending...';
+            resetBtn.disabled = true;
+
+            try {
+                await sendPasswordResetEmail(auth, resetEmail);
+                showMessage(`✅ Password reset email sent to ${resetEmail}! Check your inbox (and spam folder).`, 'success');
+                resetPasswordForm.reset();
+                // Close modal if open
+                const modal = document.getElementById('forgotPasswordModal');
+                if (modal) {
+                    const bsModal = bootstrap.Modal.getInstance(modal);
+                    if (bsModal) bsModal.hide();
+                }
+            } catch (error) {
+                let errorMessage = '❌ ';
+                switch (error.code) {
+                    case 'auth/user-not-found':
+                        errorMessage += 'No account found with this email address.';
+                        break;
+                    case 'auth/invalid-email':
+                        errorMessage += 'Invalid email address format.';
+                        break;
+                    case 'auth/too-many-requests':
+                        errorMessage += 'Too many requests. Please try again later.';
+                        break;
+                    default:
+                        errorMessage += error.message || 'Failed to send reset email.';
+                }
+                showMessage(errorMessage, 'danger');
+            } finally {
+                resetBtn.innerHTML = originalText;
+                resetBtn.disabled = false;
             }
         });
     }

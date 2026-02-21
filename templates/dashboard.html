@@ -33,10 +33,7 @@
                     data-section="data-collection">
                     <i class="fas fa-database me-2"></i>Data Collection
                 </a>
-                <a href="#" class="list-group-item list-group-item-action bg-transparent second-text"
-                    data-section="preprocessing">
-                    <i class="fas fa-microchip me-2"></i>Data Preprocessing
-                </a>
+
                 <a href="#" class="list-group-item list-group-item-action bg-transparent second-text"
                     data-section="prediction">
                     <i class="fas fa-brain me-2"></i>Prediction
@@ -56,64 +53,209 @@
         <!-- Page Content -->
         <div id="page-content-wrapper">
             <nav class="navbar navbar-expand-lg navbar-dark bg-transparent py-4 px-4">
-                <div class="d-flex align-items-center">
-                    <i class="fas fa-align-left fs-4 me-3" id="menu-toggle"></i>
-                    <h2 class="fs-2 m-0" id="section-title">Dashboard</h2>
-                </div>
+                <div class="d-flex align-items-center w-100 justify-content-between">
+                    <div class="d-flex align-items-center">
+                        <i class="fas fa-align-left fs-4 me-3" id="menu-toggle"></i>
+                        <h2 class="fs-2 m-0" id="section-title">Dashboard</h2>
+                    </div>
+                    <!-- Live Clock -->
+                    <div class="d-flex align-items-center gap-4">
+                        <div class="text-end d-none d-md-block" id="live-clock-wrapper">
+                            <div id="live-time" class="fs-4 fw-bold primary-text"></div>
+                            <div id="live-date" class="text-secondary small"></div>
+                        </div>
+                        <div class="d-flex align-items-center gap-2 px-3 py-2 rounded-pill"
+                            style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1);">
+                            <i class="fas fa-user-circle text-danger fs-5"></i>
+                            <span class="fw-semibold small text-light">{{ user_name }}</span>
+                        </div>
+                    </div>
             </nav>
 
             <div class="container-fluid px-4">
-                <!-- Dashboard Overview Section -->
+
+                <!-- ================================ -->
+                <!-- DASHBOARD SECTION               -->
+                <!-- ================================ -->
                 <div id="dashboard-section" class="content-section">
+
+                    <!-- 4 Stat Cards Row -->
                     <div class="row g-3 my-2">
-                        <div class="col-md-3">
+                        <!-- Active Hotspots -->
+                        <div class="col-6 col-md-3">
                             <div
-                                class="p-3 bg-card shadow-sm d-flex justify-content-around align-items-center rounded border-left-danger">
+                                class="p-3 bg-card shadow-sm d-flex justify-content-around align-items-center rounded border-left-danger stat-card">
                                 <div>
-                                    <h3 class="fs-2" id="stat-active-fires">12</h3>
-                                    <p class="fs-5">Active Hotspots</p>
+                                    <h3 class="fs-2 mb-0 counter" id="stat-active-fires" data-target="0">0</h3>
+                                    <p class="fs-6 mb-0 text-secondary">Active Hotspots</p>
                                 </div>
-                                <i class="fas fa-fire fs-1 primary-text border rounded-full secondary-bg p-3"></i>
+                                <i
+                                    class="fas fa-fire fs-1 primary-text border rounded-full secondary-bg p-3 stat-icon"></i>
                             </div>
                         </div>
 
-                        <div class="col-md-3">
+                        <!-- Global Risk -->
+                        <div class="col-6 col-md-3">
                             <div
-                                class="p-3 bg-card shadow-sm d-flex justify-content-around align-items-center rounded border-left-warning">
+                                class="p-3 bg-card shadow-sm d-flex justify-content-around align-items-center rounded border-left-warning stat-card">
                                 <div>
-                                    <h3 class="fs-2" id="stat-risk-level">Moderate</h3>
-                                    <p class="fs-5">Global Risk</p>
+                                    <h3 class="fs-4 mb-0" id="stat-risk-level">Loading…</h3>
+                                    <p class="fs-6 mb-0 text-secondary">Global Risk</p>
                                 </div>
                                 <i
-                                    class="fas fa-exclamation-triangle fs-1 primary-text border rounded-full secondary-bg p-3"></i>
+                                    class="fas fa-exclamation-triangle fs-1 primary-text border rounded-full secondary-bg p-3 stat-icon"></i>
                             </div>
                         </div>
 
-
-                        <div class="col-md-3">
+                        <!-- Model Accuracy -->
+                        <div class="col-6 col-md-3">
                             <div
-                                class="p-3 bg-card shadow-sm d-flex justify-content-around align-items-center rounded border-left-success">
+                                class="p-3 bg-card shadow-sm d-flex justify-content-around align-items-center rounded border-left-success stat-card">
                                 <div>
-                                    <h3 class="fs-2">94%</h3>
-                                    <p class="fs-5">Model Accuracy</p>
+                                    <h3 class="fs-2 mb-0">94%</h3>
+                                    <p class="fs-6 mb-0 text-secondary">Model Accuracy</p>
                                 </div>
                                 <i
-                                    class="fas fa-check-circle fs-1 primary-text border rounded-full secondary-bg p-3"></i>
+                                    class="fas fa-check-circle fs-1 primary-text border rounded-full secondary-bg p-3 stat-icon"></i>
+                            </div>
+                        </div>
+
+                        <!-- Alerts Sent -->
+                        <div class="col-6 col-md-3">
+                            <div
+                                class="p-3 bg-card shadow-sm d-flex justify-content-around align-items-center rounded border-left-info stat-card">
+                                <div>
+                                    <h3 class="fs-2 mb-0 counter" id="stat-alerts-sent" data-target="0">0</h3>
+                                    <p class="fs-6 mb-0 text-secondary">Alerts Sent</p>
+                                </div>
+                                <i
+                                    class="fas fa-bell fs-1 primary-text border rounded-full secondary-bg p-3 stat-icon"></i>
                             </div>
                         </div>
                     </div>
 
-                    <div class="row my-5">
-                        <h3 class="fs-4 mb-3">Real-time Weather Parameters</h3>
-                        <div class="col">
+                    <!-- Middle Row: Gauge + Activity Feed -->
+                    <div class="row g-3 my-2">
+                        <!-- Fire Risk Gauge -->
+                        <div class="col-md-4">
+                            <div class="bg-card p-4 rounded shadow-sm h-100 d-flex flex-column align-items-center">
+                                <h5 class="mb-3"><i class="fas fa-tachometer-alt me-2 primary-text"></i>Current Fire
+                                    Risk</h5>
+                                <canvas id="gaugeChart" height="200"></canvas>
+                                <div class="text-center mt-2">
+                                    <span id="gauge-label" class="fs-5 fw-bold">—</span>
+                                </div>
+                                <!-- Progress-bar style indicator -->
+                                <div class="risk-bar-wrapper w-100 mt-3">
+                                    <div class="d-flex justify-content-between small text-secondary mb-1">
+                                        <span>Low</span><span>Medium</span><span>High</span>
+                                    </div>
+                                    <div class="progress" style="height:12px;border-radius:8px;">
+                                        <div id="risk-progress"
+                                            class="progress-bar progress-bar-striped progress-bar-animated bg-success"
+                                            role="progressbar" style="width:20%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- System Status -->
+                        <div class="col-md-4">
+                            <div class="bg-card p-4 rounded shadow-sm h-100">
+                                <h5 class="mb-3"><i class="fas fa-server me-2 primary-text"></i>System Status</h5>
+                                <ul class="list-unstyled status-list mb-0">
+                                    <li class="status-row">
+                                        <span><i class="fas fa-circle-dot me-2 text-success"></i>AI Model</span>
+                                        <span class="badge bg-success">Online</span>
+                                    </li>
+                                    <li class="status-row">
+                                        <span><i class="fas fa-circle-dot me-2 text-success"
+                                                id="firebase-status-icon"></i>Firebase Auth</span>
+                                        <span class="badge bg-success" id="firebase-status-badge">Connected</span>
+                                    </li>
+                                    <li class="status-row">
+                                        <span><i class="fas fa-circle-dot me-2 text-warning"></i>FIRMS API</span>
+                                        <span class="badge bg-warning text-dark">Live</span>
+                                    </li>
+                                    <li class="status-row">
+                                        <span><i class="fas fa-circle-dot me-2 text-info"></i>Email Alerts</span>
+                                        <span class="badge bg-info text-dark">Brevo SMTP</span>
+                                    </li>
+                                    <li class="status-row">
+                                        <span><i class="fas fa-circle-dot me-2 text-success"></i>Weather API</span>
+                                        <span class="badge bg-success">OpenWeatherMap </span>
+                                    </li>
+                                </ul>
+                                <hr class="border-secondary">
+                                <div class="d-flex justify-content-between small text-secondary">
+                                    <span><i class="fas fa-sync-alt me-1"></i>Last Updated:</span>
+                                    <span id="last-updated-time">—</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Live Activity Feed -->
+                        <div class="col-md-4">
+                            <div class="bg-card p-4 rounded shadow-sm h-100 d-flex flex-column">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <h5 class="mb-0"><i class="fas fa-bolt me-2 primary-text"></i>Live Activity</h5>
+                                    <span class="badge bg-danger blink-dot">● LIVE</span>
+                                </div>
+                                <ul id="activity-feed"
+                                    class="list-unstyled flex-grow-1 overflow-auto activity-list mb-0"
+                                    style="max-height:220px;">
+                                    <li class="activity-item text-secondary small">Waiting for events…</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Weather Chart -->
+                    <div class="row my-3">
+                        <div class="col-12">
                             <div class="bg-card p-4 rounded shadow-sm">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <h5 class="mb-0"><i class="fas fa-cloud-sun me-2 primary-text"></i>Real-time Weather
+                                        Parameters</h5>
+                                    <!-- Quick Fetch Button -->
+                                    <button id="quick-fetch-btn" class="btn btn-sm btn-outline-danger">
+                                        <i class="fas fa-satellite-dish me-1"></i>Quick Fetch
+                                    </button>
+                                </div>
                                 <canvas id="weatherChart"></canvas>
                             </div>
                         </div>
                     </div>
+
+                    <!-- Quick Action Cards Row -->
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-4">
+                            <div class="bg-card p-3 rounded quick-action-card" onclick="goToSection('data-collection')">
+                                <i class="fas fa-satellite fa-2x primary-text mb-2"></i>
+                                <h6 class="mb-1">Fetch Satellite Data</h6>
+                                <small class="text-secondary">Pull live FIRMS & weather data</small>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="bg-card p-3 rounded quick-action-card" onclick="goToSection('prediction')">
+                                <i class="fas fa-brain fa-2x primary-text mb-2"></i>
+                                <h6 class="mb-1">Run Prediction</h6>
+                                <small class="text-secondary">Analyze wildfire risk with AI</small>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="bg-card p-3 rounded quick-action-card" onclick="goToSection('visualization')">
+                                <i class="fas fa-chart-area fa-2x primary-text mb-2"></i>
+                                <h6 class="mb-1">View Charts</h6>
+                                <small class="text-secondary">Explore trends & feature importance</small>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
-                <!-- Data Collection Section -->
+                <!-- ================================ -->
+                <!-- DATA COLLECTION SECTION         -->
+                <!-- ================================ -->
                 <div id="data-collection-section" class="content-section d-none">
                     <div class="row justify-content-center">
                         <div class="col-md-8">
@@ -156,7 +298,9 @@
                     </div>
                 </div>
 
-                <!-- Prediction Section -->
+                <!-- ================================ -->
+                <!-- PREDICTION SECTION              -->
+                <!-- ================================ -->
                 <div id="prediction-section" class="content-section d-none">
                     <div class="row justify-content-center">
                         <div class="col-md-8">
@@ -191,11 +335,7 @@
                                             class="form-control bg-dark text-light border-secondary" id="pred-ndvi"
                                             value="0.75">
                                     </div>
-                                    <div class="col-md-6 mb-3">
-                                        <label class="form-label">Alert Phone Number</label>
-                                        <input type="text" class="form-control bg-dark text-light border-secondary"
-                                            id="pred-phone" value="8591556205">
-                                    </div>
+
                                     <div class="col-md-6 mb-3">
                                         <label class="form-label">Historical Fire Area</label>
                                         <select class="form-select bg-dark text-light border-secondary" id="pred-hist">
@@ -213,14 +353,15 @@
                                     <p class="mt-3 fs-5">Confidence Score: <span id="confidence-text"
                                             class="fw-bold">0%</span></p>
                                     <p id="sms-status-text" class="text-info mt-2"></p>
-                                    <p id="tg-status-text" class="text-primary mt-1 small"></p>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Visualization Section -->
+                <!-- ================================ -->
+                <!-- VISUALIZATION SECTION           -->
+                <!-- ================================ -->
                 <div id="visualization-section" class="content-section d-none">
                     <div class="row g-4">
                         <div class="col-md-6">

@@ -23,7 +23,9 @@ body {
     overflow-x: hidden;
 }
 
-/* Sidebar Styling */
+/* ======================== */
+/* SIDEBAR                  */
+/* ======================== */
 #sidebar-wrapper {
     min-height: 100vh;
     width: 280px;
@@ -46,6 +48,7 @@ body {
     padding: 1.2rem 1.5rem;
     color: var(--text-secondary);
     font-weight: 500;
+    transition: background 0.2s, color 0.2s;
 }
 
 #sidebar-wrapper .list-group-item.active {
@@ -82,7 +85,9 @@ body {
     }
 }
 
-/* Navbar */
+/* ======================== */
+/* NAVBAR                   */
+/* ======================== */
 .navbar {
     background-color: transparent;
 }
@@ -90,9 +95,16 @@ body {
 #menu-toggle {
     cursor: pointer;
     color: var(--text-primary);
+    transition: transform 0.2s;
 }
 
-/* Cards */
+#menu-toggle:hover {
+    transform: scale(1.15);
+}
+
+/* ======================== */
+/* STAT CARDS               */
+/* ======================== */
 .bg-card {
     background-color: var(--card-bg);
     border: 1px solid rgba(255, 255, 255, 0.05);
@@ -101,60 +113,260 @@ body {
 
 .bg-card:hover {
     transform: translateY(-5px);
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
 }
 
-.border-left-danger { border-left: 5px solid var(--danger); }
-.border-left-warning { border-left: 5px solid var(--warning); }
-.border-left-info { border-left: 5px solid var(--info); }
-.border-left-success { border-left: 5px solid var(--success); }
+.stat-card {
+    cursor: default;
+}
 
-.primary-text { color: var(--primary-color); }
-.secondary-bg { background-color: rgba(255, 77, 77, 0.1); }
-.rounded-full { border-radius: 50%; }
+.stat-icon {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
 
-/* Buttons */
+.stat-card:hover .stat-icon {
+    transform: scale(1.1) rotate(5deg);
+    box-shadow: 0 0 16px rgba(255, 77, 77, 0.3);
+}
+
+.border-left-danger {
+    border-left: 5px solid var(--danger);
+}
+
+.border-left-warning {
+    border-left: 5px solid var(--warning);
+}
+
+.border-left-info {
+    border-left: 5px solid var(--info);
+}
+
+.border-left-success {
+    border-left: 5px solid var(--success);
+}
+
+.primary-text {
+    color: var(--primary-color);
+}
+
+.secondary-bg {
+    background-color: rgba(255, 77, 77, 0.1);
+}
+
+.rounded-full {
+    border-radius: 50%;
+}
+
+/* ======================== */
+/* BUTTONS                  */
+/* ======================== */
 .btn-danger {
     background-color: var(--primary-color);
     border-color: var(--primary-color);
     font-weight: 600;
     letter-spacing: 0.5px;
+    transition: background 0.2s, box-shadow 0.2s;
 }
 
 .btn-danger:hover {
     background-color: #e63939;
     border-color: #e63939;
+    box-shadow: 0 0 12px rgba(255, 77, 77, 0.5);
 }
 
-/* Form Styling */
-.form-control, .form-select {
+/* ======================== */
+/* FORMS                    */
+/* ======================== */
+.form-control,
+.form-select {
     border-radius: 8px;
     padding: 0.75rem 1rem;
 }
 
-.form-control:focus, .form-select:focus {
+.form-control::placeholder {
+    color: #ffffffa3 !important;
+    opacity: 1;
+}
+
+.form-control:focus,
+.form-select:focus {
     background-color: #1a1a1c;
     border-color: var(--primary-color);
     box-shadow: 0 0 0 0.25rem rgba(255, 77, 77, 0.25);
     color: white;
 }
 
-/* Sections */
+/* ======================== */
+/* SECTION ANIMATION        */
+/* ======================== */
 .content-section {
-    animation: fadeIn 0.5s ease-in-out;
+    animation: fadeIn 0.45s ease-in-out;
 }
 
 @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(10px); }
-    to { opacity: 1; transform: translateY(0); }
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
-/* Prediction Result */
+/* ======================== */
+/* PREDICTION RESULT        */
+/* ======================== */
 #risk-alert {
     min-width: 300px;
     transition: all 0.5s ease;
 }
 
-.risk-low { background-color: rgba(40, 167, 69, 0.2); color: #2ecc71; border: 2px solid #2ecc71; }
-.risk-medium { background-color: rgba(255, 193, 7, 0.2); color: #f1c40f; border: 2px solid #f1c40f; }
-.risk-high { background-color: rgba(220, 53, 69, 0.2); color: #e74c3c; border: 2px solid #e74c3c; }
+.risk-low {
+    background-color: rgba(40, 167, 69, 0.2);
+    color: #2ecc71;
+    border: 2px solid #2ecc71;
+}
+
+.risk-medium {
+    background-color: rgba(255, 193, 7, 0.2);
+    color: #f1c40f;
+    border: 2px solid #f1c40f;
+}
+
+.risk-high {
+    background-color: rgba(220, 53, 69, 0.2);
+    color: #e74c3c;
+    border: 2px solid #e74c3c;
+}
+
+/* ======================== */
+/* SYSTEM STATUS LIST       */
+/* ======================== */
+.status-list {
+    gap: 0;
+}
+
+.status-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.55rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    font-size: 0.9rem;
+    transition: background 0.15s;
+}
+
+.status-row:last-child {
+    border-bottom: none;
+}
+
+.status-row:hover {
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 6px;
+    padding-left: 4px;
+}
+
+/* ======================== */
+/* ACTIVITY FEED            */
+/* ======================== */
+.activity-list {
+    padding: 0;
+}
+
+.activity-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 0.45rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    font-size: 0.85rem;
+    animation: slideIn 0.3s ease;
+}
+
+.activity-item span:first-of-type {
+    flex: 1;
+}
+
+.activity-time {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    white-space: nowrap;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Blinking LIVE badge */
+.blink-dot {
+    animation: blink 1.2s step-start infinite;
+}
+
+@keyframes blink {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.3;
+    }
+}
+
+/* ======================== */
+/* QUICK ACTION CARDS       */
+/* ======================== */
+.quick-action-card {
+    cursor: pointer;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.quick-action-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(255, 77, 77, 0.25);
+    border-color: var(--primary-color);
+}
+
+.quick-action-card i {
+    display: block;
+    margin-bottom: 8px;
+    transition: transform 0.3s;
+}
+
+.quick-action-card:hover i {
+    transform: scale(1.2);
+}
+
+/* ======================== */
+/* LIVE CLOCK               */
+/* ======================== */
+#live-time {
+    letter-spacing: 2px;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ======================== */
+/* RISK PROGRESS BAR        */
+/* ======================== */
+.risk-bar-wrapper .progress {
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+/* Gauge canvas sizing */
+#gaugeChart {
+    max-width: 220px;
+    max-height: 130px;
+}
